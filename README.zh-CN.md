@@ -15,6 +15,11 @@
 > [Codex](https://developers.openai.com/codex) 或 [OpenClaw](https://openclaw.ai/) 的用户。纯非技术用户不必看这个仓库，
 > 直接用 [VectorShop app](https://vectorshop.app/) 本体的 AI 聊天即可。
 
+## 适配 VectorShop 2.4
+
+升级到插件 1.7.0 / CLI 0.7.0，即可读取和渲染新版 `.vsp`（格式版本 7），支持多样式文本、
+菱形渐变和可编辑的 Apple Pencil 画笔笔划。
+
 ## 原生图标 / Native icons (.vsm)
 
 CLI 0.6.0 / 插件 1.6.0 提供 `symbol_emit` → `symbol_render` → `symbol_export` 图标流程，
@@ -40,7 +45,7 @@ Symbol Editor 继续编辑的 .vsm 和透明 PNG；可按需导出普通 SVG 或
 （或在终端非交互执行：
 `claude plugin marketplace add chenyunguiMilook/vectorshop-cli && claude plugin install vectorshop-design@vectorshop-cli`）
 
-装完重开会话：首次会自动下载签名公证的二进制（约 68MB）到 `~/.vectorshop/current`
+装完重开会话：首次会自动下载签名公证的二进制（约 72 MB）到 `~/.vectorshop/current`
 （首跑多等十几秒，仅此一次）。之后说一句「帮我做一张海报」即可——Claude 直接调
 MCP 工具写 DSL、**当场看内联渲染图**迭代，满意才落盘交付，设计全程**零权限弹窗**。
 
@@ -63,7 +68,7 @@ codex plugin marketplace add chenyunguiMilook/vectorshop-cli
 codex plugin add vectorshop-design@vectorshop-cli
 ```
 
-首跑同样自动下载约 68MB 到 `~/.vectorshop/current`，设计流程完全一致。Codex 默认就对
+首跑同样自动下载约 72 MB 到 `~/.vectorshop/current`，设计流程完全一致。Codex 默认就对
 MCP 工具调用免审批，所以这一侧**一个 hook 都不带**——没有要你审阅的东西，也没有弹窗。
 
 - **升级**：`codex plugin marketplace upgrade vectorshop-cli`。如果之后 `codex plugin list`
@@ -96,7 +101,7 @@ VectorShop 会作为 OpenClaw 兼容 Plugin Bundle 安装，同时提供 stdio M
 > 同一份二进制，不必二选一。（这与下面「脚本 vs plugin」那个真正二选一的选择是两回事。）
 >
 > 共用带来一个值得知道的后果：卸载时执行 `rm -rf ~/.vectorshop` 会把**三边共用**的二进制
-> 一起删掉。仍保留的任一插件下次运行时会自己重新下载（约 68MB）。
+> 一起删掉。仍保留的任一插件下次运行时会自己重新下载（约 72 MB）。
 
 ## 安装方式四：一行脚本（备选，仅支持 Claude Code）
 
