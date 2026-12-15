@@ -17,6 +17,12 @@ On supporting servers, `emit(category:"auto")` recognizes media such as packagin
 - Use `get_skill(name:"dsl.rows",preview:true)` for a stacked list or `detail:"full"` for a complete example with its master. Edit individual rows via `setValues`. On older servers use `dsl.instance` directly.
 - If `emit` returns a `checkText` token, pass it to `render` to compare quoted passages with rendered text layers. Review unmatched quote numbers (starting at 1) visually, especially for split or combined layers. Tokens are local to the process. Call `emit` again after expiry.
 
+## Reviewing the composition
+
+When the server offers them, use `emit(quick:true)` for a short original-design guide and `render(scan:true)` for one preview with a thumbnail, simplified tones and detail. Check which item reads first and whether the next step is easy to find. These views leave the exported PNG and editable layers unchanged.
+
+See `get_skill(name:"dsl.marks",detail:"full")` for shorter path, rectangle, ellipse and text inputs. Use native layers and the ordinary preview on older servers.
+
 ## MCP client migration
 
 Keep the latest `designId` and `revision` from each preview. Use `render(designId, revision, patch)` to edit and `export(designId, revision, outPath)` to deliver. If a version is missing or stale, review `render(designId)` first. For obsolete fields in older drafts, consult `tools.render.strict` when available.

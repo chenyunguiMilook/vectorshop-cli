@@ -11,17 +11,17 @@ For monochrome icons, SF Symbols or .vsm, read [symbols.md](references/symbols.m
 
 ## .vsp workflow
 
-1. New work → `emit` with brief, size, locale, category or "auto". Use `quick:true` when supported. Keep exact copy and assets. Flag missing facts. Use templates only by request. Check locale, size and capacity. For edits inspect `get_design`, change only requested fields.
+1. New work → `emit(quick:true)` with brief, size, locale and category or "auto". Omit quick on older servers. Keep exact copy and assets. Flag missing facts. Use templates only by request. Check locale, size and capacity. For edits inspect `get_design`, change only requested fields.
 
 2. Before drawing, silently choose the first read, second read and one memorable relationship. Compare two different arrangements in your head. Prefer the one with a convincing silhouette, deliberate empty space and a clear route through the information.
-   - Information first → lay out the hardest line before the picture. Align repeated values on a strong axis. Make the deciding cue stand out across the room. Test one entry to its end. Protect folds and margins.
-   - Image first → capture a precise gesture, angle or material. Let type and image share a contour, rhythm or gap. Keep both clues in visual puns. One expressive detail beats scattered accents. Use a few confident curves, then refine the focal point.
+   - Information first → lay out the hardest line before the picture. Align repeated values on a strong axis. Make the deciding cue stand out across the room. Follow one entry to its end. Protect margins and folds. Size text for actual viewing distance.
+   - Image first → capture a precise gesture, angle or material. Let type and image share a contour, rhythm or gap. Keep both clues in visual puns. Spend detail where the eye lands. Simplify supporting shapes.
 
-3. Call `render` with strict JSON string `dsl`. Set root frame width, height, fill and children. Reference textStyles by font. Use IDs on editable targets. Use quick tuples when offered, compound paths for like marks. Start drawing from the guide. Usually zero to two focused lookups suffice. For repeated rows see `dsl.rows` and `setValues`. For difficult shapes try `dsl.illustration`, `dsl.draw.trace`, `dsl.draw.along` or `dsl.draw.field`.
+3. Call `render` with strict JSON string `dsl`. Set root frame width, height, fill and children. Reference textStyles by font. Use IDs on editable targets. Use quick tuples when offered, compound paths for like marks. Query only missing fields. For repeated rows see `dsl.rows` and `setValues`. For difficult shapes try `dsl.illustration`, `dsl.draw.trace`, `dsl.draw.along` or `dsl.draw.field`.
 
-4. Use `scan:true` on the first preview if supported. Look at the small image first. Did the intended thing win? Check gray masses for competing contrast. At full size verify copy, accents, line breaks, overlaps, crop and red lines. Pass `checkText` when offered. Inspect unmatched quotes including splits and repeats.
+4. Use `scan:true` on the first preview if supported. Look at the small image first. What dominated? If wrong, move or quiet the competing mass before adding detail. At full size verify copy, accents, line breaks, overlaps, crop and red lines. Pass `checkText` when offered. Inspect unmatched quotes including splits and repeats.
 
-5. Fix visible failures via `render(designId, revision, patch)`. Change the cause with the smallest edit. Use `detail:"status"` for simple edits, `focus` or `proof` to investigate. Check the whole board before delivery. Stop when it works.
+5. Fix visible failures via `render(designId, revision, patch)`. Try `[{"op":"set","id":"title","props":{"wrapWidth":360}}]`. Use `detail:"status"` for simple edits, `focus` or `proof` to investigate. Check the whole board before delivery. Stop when it works.
 6. Call `export` via `export(designId, revision, outPath)` with the latest revision and absolute .vsp path. Replace only with approval. Verify dimensions and background. Deliver PNG and .vsp. If requested 2x/3x needs Pro, deliver free 1x and explain.
 
 Use only advertised options. Follow error hints for `render(retry,patch)` or `render(retry,width,height)`. On REVISION_REQUIRED, STALE_REVISION or PREVIEW_REQUIRED, inspect the current preview first. For legacy fields see `tools.render.strict`. Restore strict mode before delivery.

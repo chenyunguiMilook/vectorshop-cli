@@ -22,6 +22,12 @@
 - 用 `get_skill(name:"dsl.rows",preview:true)` 查看自动布局列表，`detail:"full"` 获取包含母版的完整例子。用 `setValues` 覆写其中一行。旧版服务可直接用 `dsl.instance`。
 - 若 `emit` 提供 `checkText`，把该编号传给 `render` 可核对简报中按引号分段的文字。未匹配的序号从 1 开始，拆字和合并段落要看图确认。编号只在同一进程内生效，过期后重新调用 `emit`。
 
+## 构图与信息层级
+
+在支持这些选项的服务上，原创设计可用 `emit(quick:true)` 取得精简说明。首稿用 `render(scan:true)` 在同一张预览里看缩略图、灰度明暗和细节。先看第一眼读到什么，再沿一条信息检查能否顺利读完。导出的 PNG 和可编辑图层不含检查视图。
+
+用 `get_skill(name:"dsl.marks",detail:"full")` 查看路径、矩形、椭圆和文字的短写示例。旧服务继续使用原生图层和普通预览。
+
 ## MCP 客户端迁移
 
 新客户端每次看图后都保留最新的 `designId` 和 `revision`，修改用 `render(designId, revision, patch)`，交付用 `export(designId, revision, outPath)`。缺少版本或遇到冲突时先 `render(designId)` 复核。旧稿字段兼容按需查询 `tools.render.strict`。

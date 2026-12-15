@@ -128,7 +128,7 @@ def main() -> None:
                  "STALE_REVISION", "PREVIEW_REQUIRED", "tools.render.strict",
                  "dsl.draw.trace", "dsl.draw.along", "dsl.draw.field", "dsl.illustration",
                  "render(retry,patch)", "before delivery", "setValues", "dsl.rows", "checkText", "root frame", "render(retry,width,height)",
-                 "quick:true", "scan:true"):
+                 '"op":"set"', '"props"', "emit(quick:true)", "scan:true"):
         require(call in design_steps, f"missing design migration guidance: {call}")
     require(
         "skills" not in claude,
