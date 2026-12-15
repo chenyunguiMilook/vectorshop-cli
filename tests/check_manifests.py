@@ -122,7 +122,7 @@ def main() -> None:
     for call in ("render(designId, revision, patch)", "export(designId, revision, outPath)",
                  "STALE_REVISION", "PREVIEW_REQUIRED", "tools.render.strict",
                  "dsl.draw.trace", "dsl.draw.along", "dsl.draw.field", "dsl.illustration",
-                 "render(retry,patch)", "before delivery", "setValues", "dsl.rows", "checkText"):
+                 "render(retry,patch)", "before delivery", "setValues", "dsl.rows", "checkText", "root frame", "render(retry,width,height)"):
         require(call in design_steps, f"missing design migration guidance: {call}")
     require(
         "skills" not in claude,
