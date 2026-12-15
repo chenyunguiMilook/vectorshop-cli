@@ -15,6 +15,29 @@
 > [Codex](https://developers.openai.com/codex) 或 [OpenClaw](https://openclaw.ai/) 的用户。纯非技术用户不必看这个仓库，
 > 直接用 [VectorShop app](https://vectorshop.app/) 本体的 AI 聊天即可。
 
+## 多语言设计与重复内容
+
+连接支持这些功能的新版服务后，`emit(category:"auto")` 可区分包装标签、线路示意图、展签、杂志跨页、赛事赛程等题材。类别识别不会自动套用模板。语言与类别可分别指定。
+
+- 用 `get_skill(name:"dsl.rows",preview:true)` 查看自动布局列表，`detail:"full"` 获取包含母版的完整例子。用 `setValues` 覆写其中一行。旧版服务可直接用 `dsl.instance`。
+- 若 `emit` 提供 `checkText`，把该编号传给 `render` 可核对简报中按引号分段的文字。未匹配的序号从 1 开始，拆字和合并段落要看图确认。编号只在同一进程内生效，过期后重新调用 `emit`。
+
+## 构图与信息层级
+
+在支持这些选项的服务上，原创设计可用 `emit(quick:true)` 取得精简说明。首稿用 `render(scan:true)` 在同一张预览里看缩略图、灰度明暗和细节。先看第一眼读到什么，再沿一条信息检查能否顺利读完。导出的 PNG 和可编辑图层不含检查视图。
+
+用 `get_skill(name:"dsl.marks",detail:"full")` 查看路径、矩形、椭圆和文字的短写示例。旧服务继续使用原生图层和普通预览。若服务标明 `checkText` 支持数组，可以给出要核对的短文案列表。核对编号过期且返回了初稿编号时，用 `render(retry,checkText)` 更正。预览若返回 `textBoxOverflow`，请在图中检查对应文字框的末行，调整换行宽度或竖排高度。
+
+## MCP 客户端迁移
+
+新客户端每次看图后都保留最新的 `designId` 和 `revision`，修改用 `render(designId, revision, patch)`，交付用 `export(designId, revision, outPath)`。缺少版本或遇到冲突时先 `render(designId)` 复核。旧稿字段兼容按需查询 `tools.render.strict`。
+
+支持程序绘图指引的服务可用 `get_skill(name:"dsl.draw",preview:true)` 比较三种画法。变宽轮廓查 `dsl.draw.trace`，沿线等距排列查 `dsl.draw.along`，疏密纹样查 `dsl.draw.field`。例如给 `dsl.draw.trace.2` 加 `detail:"full"` 就能取得第二例的完整可编辑稿。
+
+首稿失败时，如果服务返回临时编号 `retry`，可用 `render(retry,patch)` 只发改动。成功后看图并使用新设计 ID。脚本局部修改可用 `set` 配合 `props:{"js":[["n:80","n:32"]]}`，原文须精确匹配且只出现一次。
+
+支持旧客户端适配的 CLI 可在专用服务上设置 `VECTORSHOP_MCP_LEGACY=1 vectorshop --mcp`。每次修改后要使用返回的新 ID。省略版本时只能导出最近预览的整图，传 DSL 时还须与预览输入一致。升级后移除该环境变量。
+
 ## 适配 VectorShop 2.4
 
 升级到插件 1.7.0 / CLI 0.7.0，即可读取和渲染新版 `.vsp`（格式版本 7），支持多样式文本、
@@ -51,7 +74,7 @@ MCP 工具写 DSL、**当场看内联渲染图**迭代，满意才落盘交付�
 
 > 零弹窗是怎么做到的：本插件自带一个 `PreToolUse` hook，对自己的设计与 `symbol_*`
 > 工具自动放行，不放宽任何其它权限、也不修改你的 `settings.json`，卸载插件即失效。
-> 渲染阶段按 `designId` 在内存中迭代，后续只传改动；`export` 写出 `.vsp` 和 PNG，
+> 渲染阶段按 `designId` 和 `revision` 在内存中迭代，后续只传改动；`export` 写出 `.vsp` 和 PNG，
 > `symbol_export` 写出 `.vsm` 和透明 PNG，并可按需附带 SVG。两者默认拒绝覆盖已有文件。
 
 - **升级**：`/plugin update vectorshop-design@vectorshop-cli`（或在 `/plugin` →
