@@ -26,7 +26,7 @@
 
 在支持这些选项的服务上，原创设计可用 `emit(quick:true)` 取得精简说明。首稿用 `render(scan:true)` 在同一张预览里看缩略图、灰度明暗和细节。先看第一眼读到什么，再沿一条信息检查能否顺利读完。导出的 PNG 和可编辑图层不含检查视图。
 
-用 `get_skill(name:"dsl.marks",detail:"full")` 查看路径、矩形、椭圆和文字的短写示例。旧服务继续使用原生图层和普通预览。
+用 `get_skill(name:"dsl.marks",detail:"full")` 查看路径、矩形、椭圆和文字的短写示例。旧服务继续使用原生图层和普通预览。若服务标明 `checkText` 支持数组，可以给出要核对的短文案列表。核对编号过期且返回了初稿编号时，用 `render(retry,checkText)` 更正。
 
 ## MCP 客户端迁移
 

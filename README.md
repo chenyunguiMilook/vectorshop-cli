@@ -21,7 +21,7 @@ On supporting servers, `emit(category:"auto")` recognizes media such as packagin
 
 When the server offers them, use `emit(quick:true)` for a short original-design guide and `render(scan:true)` for one preview with a thumbnail, simplified tones and detail. Check which item reads first and whether the next step is easy to find. These views leave the exported PNG and editable layers unchanged.
 
-See `get_skill(name:"dsl.marks",detail:"full")` for shorter path, rectangle, ellipse and text inputs. Use native layers and the ordinary preview on older servers.
+See `get_skill(name:"dsl.marks",detail:"full")` for shorter path, rectangle, ellipse and text inputs. Use native layers and the ordinary preview on older servers. When the schema accepts an array for `checkText`, you can also check a short list of literal lines. With a failed draft ID, correct a stale text check via `render(retry,checkText)`.
 
 ## MCP client migration
 

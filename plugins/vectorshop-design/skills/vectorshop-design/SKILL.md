@@ -19,9 +19,9 @@ For monochrome icons, SF Symbols or .vsm, read [symbols.md](references/symbols.m
 
 3. Call `render` with strict JSON string `dsl`. Set root frame width, height, fill and children. Reference textStyles by font. Use IDs on editable targets. Use quick tuples when offered, compound paths for like marks. Query only missing fields. For repeated rows see `dsl.rows` and `setValues`. For difficult shapes try `dsl.illustration`, `dsl.draw.trace`, `dsl.draw.along` or `dsl.draw.field`.
 
-4. Use `scan:true` on the first preview if supported. Look at the small image first. What dominated? If wrong, move or quiet the competing mass before adding detail. At full size verify copy, accents, line breaks, overlaps, crop and red lines. Pass `checkText` when offered. Inspect unmatched quotes including splits and repeats.
+4. Use `scan:true` on the first preview if supported. Look at the small image first. What dominated? If wrong, move or quiet the competing mass before adding detail. At full size verify copy, accents, line breaks, overlaps, crop and red lines. Pass the `checkText` ID from emit. If absent, omit it. Inspect unmatched quotes including splits and repeats.
 
-5. Fix visible failures via `render(designId, revision, patch)`. Try `[{"op":"set","id":"title","props":{"wrapWidth":360}}]`. Use `detail:"status"` for simple edits, `focus` or `proof` to investigate. Check the whole board before delivery. Stop when it works.
+5. Fix visible failures via `render(designId, revision, patch)`. Avoid resending the whole draft. Try `[{"op":"set","id":"title","props":{"wrapWidth":360}}]`. Use `detail:"status"` for simple edits, `focus` or `proof` to investigate. Check the whole board before delivery. Stop when it works.
 6. Call `export` via `export(designId, revision, outPath)` with the latest revision and absolute .vsp path. Replace only with approval. Verify dimensions and background. Deliver PNG and .vsp. If requested 2x/3x needs Pro, deliver free 1x and explain.
 
 Use only advertised options. Follow error hints for `render(retry,patch)` or `render(retry,width,height)`. On REVISION_REQUIRED, STALE_REVISION or PREVIEW_REQUIRED, inspect the current preview first. For legacy fields see `tools.render.strict`. Restore strict mode before delivery.
