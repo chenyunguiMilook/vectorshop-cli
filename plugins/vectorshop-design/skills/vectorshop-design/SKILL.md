@@ -1,6 +1,6 @@
 ---
 name: vectorshop-design
-description: Create, render, inspect, revise, and export editable vector designs with the VectorShop MCP tools. Use for posters, menus, flyers, banners, social graphics, business cards, signs, invitations, covers, editable monochrome icons, SF Symbols, and other requests that should deliver a PNG plus an editable .vsp or .vsm source file.
+description: Create, render, inspect, revise, and export editable vector designs with the VectorShop MCP tools. Use for posters, menus, flyers, banners, social graphics, business cards, signs, packaging, maps, programs, invitations, editorial spreads, covers, editable monochrome icons, SF Symbols, and other requests that should deliver a PNG plus an editable .vsp or .vsm source file.
 ---
 
 # VectorShop Design
@@ -24,33 +24,26 @@ If the connected server lacks `symbol_*`, explain that its CLI binary needs the 
 
 ## .vsp workflow
 
-1. Preserve the brief, language, size, exact copy and assets. To edit an existing design, inspect `get_design` and patch only the requested fields. For new work call `emit` with the brief and category. If unsure, use `category:"auto"` when available or `list_categories`.
-2. Create original work unless the user chooses a template. If asked, show templates with `compare:true` where supported. Check locale, size and capacity before `render(template,locale,data)`. Never invent copy, prices or QR destinations.
-3. Translate the brief into one visible action. Imagine two different silhouettes, choose the one that reads without explanation. Reserve the clearest space for what happens between subjects. In a visual pun keep a distinctive feature of each. For data, show the requested comparison directly and keep texture off marks and labels. Make detail reward a second look. When unsure compare rough shapes with `render(dsl,sketches:["A","B"])` if supported.
-4. Call `render` with component DSL as a JSON string in `dsl`, no wrapper. Pass assets via `assets`. Keep strict validation on. Inspect the PNG small first. Can you read the intended action as well as the subject? Remove competing cues and accidental meanings. At full size check copy, contrast, crop and joins. Fix defects and red lines.
-5. Keep the latest `designId` and `revision` together. Use `render(designId, revision, patch)`. For script tweaks send only a unique fragment, e.g. `{"op":"set","id":"ink","props":{"js":[["n:80","n:32"]]}}` if supported. For text use e.g. `{"op":"set","id":"title","props":{"fontSize":72}}`. Check the receipt and image. Review the full design without focus or proof before delivery.
-6. Call `export` with `export(designId, revision, outPath)` using an absolute .vsp path. Recheck after asset or revision changes. Never drop a revision on retry. Use `replace:true` only with express overwrite approval. Verify final PNG dimensions and background, including any auto-crop. Deliver PNG and .vsp as attachments or absolute paths.
+1. For new work, call `emit` with the brief, size and locale. Use the known category or `category:"auto"` and check `list_categories` if ambiguous. Keep the language, exact copy and supplied assets. Flag missing facts. Never invent prices, dates, claims or QR destinations.
+2. Design from scratch unless the user chooses a template. If asked, show candidates via `compare:true` where supported. Check size, locale and capacity before `render(template,locale,data)`. For an existing design, inspect `get_design` and patch only requested fields.
+3. Design for how the piece will be used. At a distance, pair a bold silhouette with one decisive cue. In print, plan around folds and edges. For lists, test the longest row and align values. For routes or instructions, trace each path in order. For trends, keep changes and units legible without decoration. For an expressive image, make the action visible through shape, contrast and negative space. Keep a distinct feature of each subject in a visual pun. If torn, compare rough shapes via `render(dsl,sketches:["A","B"])`.
+4. Call `render` with strict component DSL as a JSON string in `dsl`, assets via `assets`. If `emit` offers `checkText`, pass that token to compare quoted copy with rendered text layers. Review unmatched quote numbers against the brief, including intentionally split text. Inspect the actual PNG at reading distance and close up. Check hierarchy, accents, line breaks, contrast, joins and crop. Fix defects and red lines.
+5. Keep the latest `designId` and `revision` together. Use `render(designId, revision, patch)`, e.g. `{"op":"set","id":"title","props":{"fontSize":72}}`. For a script edit use `props:{"js":[["n:80","n:32"]]}` with a unique match if supported. Check the receipt and image. Review the whole board without focus or proof before delivery.
+6. Call `export` via `export(designId, revision, outPath)` with an absolute .vsp path. Never drop a revision. Use `replace:true` only with express overwrite approval. Verify final dimensions and background. Deliver PNG and .vsp as attachments or absolute paths.
 
-### On demand
+### Focused lookups
 
-Use only options the server advertises. Look up a single topic via `get_skill`, e.g. `dsl.path`, `dsl.display`, `dsl.raster`, `dsl.blendMode` or `tools.render.patch`. Full category manuals can be thousands of tokens. Prefer a field lookup.
+Use only options advertised by the server. Prefer a field via `get_skill` such as `dsl.path`, `dsl.display`, `dsl.raster`, `dsl.blendMode` or `tools.render.patch`. Whole manuals can cost thousands of tokens.
 
-- Prefer native shapes and editable type. For a custom subject, adapt the proportions and viewpoint of a `dsl.illustration` study. For tapered contours, repetitions, hatching or patterns, use `dsl.draw` with `preview:true`. Calculate geometry inside a script layer, keeping text separate. Count all layers made by nested loops. Group same-color marks into a compound path. Use `dsl.draw.trace`, `dsl.draw.along` or `dsl.draw.field` for one technique.
-- For a reusable illustration see `dsl.stages` and `dsl.compose`. Preview with `render(part:"hero",dsl)`, patch the same part, then place its latest `parts` entry. Export the assembled board.
-- For precise work use `geometry:true`, `dsl.geometry.check` and the finding’s focus with its revision. For a close look use `focus:{id:"hero",zoom:4}`. For a difficult title check `proof:"title"`. Preserve intentional gaps and corners.
-- Locate layers via `get_design(view:"outline",depth:1)` or `query`, then `view:"nodes"` with `ids` and `fields`. Patch by id with set, replace, insert, remove or move. For instance copy use setValues with localized property names and an id or unique exact match. Check `fields:["changes","geometry.issues"]` or `dsl.responses` when needed.
+- Prefer native shapes, editable type and auto layout. On supporting servers, `dsl.rows` shows how to turn a string matrix into native instances. Edit one with `setValues` by id or unique exact match, using the property names from the master.
+- Adapt a `dsl.illustration` study or look up `dsl.draw.trace`, `dsl.draw.along` or `dsl.draw.field` for contours, spacing or patterns. Use `preview:true` for visual choices. Keep type outside scripts. Budget nested loops and combine same-color marks into compound paths.
+- For reusable artwork see `dsl.stages` and `dsl.compose`. Preview `render(part:"hero",dsl)`, patch the part and place its latest `parts` entry.
+- Inspect with `geometry:true`, `dsl.geometry.check`, `focus:{id:"hero",zoom:4}` or `proof:"title"`. Locate layers by `get_design(view:"outline",depth:1)` or `query`, then `view:"nodes"` with `ids` and `fields`. For smaller receipts see `dsl.responses`.
 
-### Recovering older .vsp workflows
+### Recovery
 
-- If a failed first render offers `retry`, use `render(retry,patch)` with that token to correct the draft. Only a successful preview gives a designId.
-- For `REVISION_REQUIRED` or `STALE_REVISION`, inspect `render(designId)` before deciding whether to reapply the edit. For `PREVIEW_REQUIRED`, render and review the full design first. Never export an unreviewed DSL or bypass a failed check.
-- If a verified older draft contains obsolete fields, consult `get_skill(name:"tools.render.strict")` where available. Preview the original with `render(dsl,strict:false)` only for that migration. Fix obsolete fields or preserve their original values, then review `render(designId,revision,strict:true)`. Use its latest ID and revision for export.
+- If the first draft returns `retry`, correct it via `render(retry,patch)`. Only a successful preview creates a designId.
+- For `REVISION_REQUIRED` or `STALE_REVISION`, inspect `render(designId)` before reapplying changes. For `PREVIEW_REQUIRED`, render and review the full design. Never export unreviewed work.
+- For verified obsolete fields, see `tools.render.strict`. Use `render(dsl,strict:false)` only to preview a legacy migration. Correct or preserve old values, return to `render(designId,revision,strict:true)` and use the latest revision.
 
-## Quality and delivery rules
-
-- Preserve the user's exact factual copy unless they ask for rewriting. Flag missing facts instead of fabricating prices, dates, addresses, claims, or contact details.
-- Prefer a small number of strong visual ideas over crowded decoration.
-- Keep text inside safe margins and make the main message readable at thumbnail size.
-- Use `render` / `symbol_render` for in-memory iteration and `export` / `symbol_export` for writing deliverables.
-- For `.vsp` designs, default to free 1x output. Request 2x or 3x only when the user asks for it; if Pro entitlement is unavailable, deliver 1x and explain the limitation.
-- Never claim completion before inspecting the final rendered image.
+Use in-memory previews for iteration. Default to free 1x PNG. For requested 2x or 3x without Pro entitlement, deliver 1x and explain the limit.

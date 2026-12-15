@@ -15,6 +15,13 @@
 > [Codex](https://developers.openai.com/codex) 或 [OpenClaw](https://openclaw.ai/) 的用户。纯非技术用户不必看这个仓库，
 > 直接用 [VectorShop app](https://vectorshop.app/) 本体的 AI 聊天即可。
 
+## 多语言设计与重复内容
+
+连接支持这些功能的新版服务后，`emit(category:"auto")` 可区分包装标签、线路示意图、展签、杂志跨页、赛事赛程等题材。类别识别不会自动套用模板。语言与类别可分别指定。
+
+- 用 `get_skill(name:"dsl.rows",preview:true)` 查看自动布局列表，`detail:"full"` 获取包含母版的完整例子。用 `setValues` 覆写其中一行。旧版服务可直接用 `dsl.instance`。
+- 若 `emit` 提供 `checkText`，把该编号传给 `render` 可核对简报中按引号分段的文字。未匹配的序号从 1 开始，拆字和合并段落要看图确认。编号只在同一进程内生效，过期后重新调用 `emit`。
+
 ## MCP 客户端迁移
 
 新客户端每次看图后都保留最新的 `designId` 和 `revision`，修改用 `render(designId, revision, patch)`，交付用 `export(designId, revision, outPath)`。缺少版本或遇到冲突时先 `render(designId)` 复核。旧稿字段兼容按需查询 `tools.render.strict`。
