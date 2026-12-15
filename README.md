@@ -14,6 +14,10 @@ Let **Claude Code**, **Codex**, or **OpenClaw** do vector design for you — pos
 
 Keep the latest `designId` and `revision` from each preview. Use `render(designId, revision, patch)` to edit and `export(designId, revision, outPath)` to deliver. If a version is missing or stale, review `render(designId)` first. For obsolete fields in older drafts, consult `tools.render.strict` when available.
 
+For original artwork on supporting servers, ask for a preview of `dsl.draw`. Use `dsl.draw.trace` for tapered contours, `dsl.draw.along` to space marks along a curve and `dsl.draw.field` for patterns. Request one study such as `dsl.draw.trace.2` with `detail:"full"` for the editable example.
+
+If a first draft fails and the server returns a `retry` token, send `render(retry,patch)` to fix it. A successful preview supplies a new design ID. For a small script edit, `set` accepts `props:{"js":[["n:80","n:32"]]}` when the fragment occurs exactly once.
+
 CLI builds with legacy client support can run a dedicated process with `VECTORSHOP_MCP_LEGACY=1 vectorshop --mcp`. Use the newly returned ID after every change. Exports without a version require the latest full preview. A raw DSL export must match its inputs. Remove the setting after upgrading the client.
 
 ## VectorShop 2.4 compatibility

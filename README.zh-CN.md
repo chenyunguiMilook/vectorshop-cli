@@ -19,6 +19,10 @@
 
 新客户端每次看图后都保留最新的 `designId` 和 `revision`，修改用 `render(designId, revision, patch)`，交付用 `export(designId, revision, outPath)`。缺少版本或遇到冲突时先 `render(designId)` 复核。旧稿字段兼容按需查询 `tools.render.strict`。
 
+支持程序绘图指引的服务可用 `get_skill(name:"dsl.draw",preview:true)` 比较三种画法。变宽轮廓查 `dsl.draw.trace`，沿线等距排列查 `dsl.draw.along`，疏密纹样查 `dsl.draw.field`。例如给 `dsl.draw.trace.2` 加 `detail:"full"` 就能取得第二例的完整可编辑稿。
+
+首稿失败时，如果服务返回临时编号 `retry`，可用 `render(retry,patch)` 只发改动。成功后看图并使用新设计 ID。脚本局部修改可用 `set` 配合 `props:{"js":[["n:80","n:32"]]}`，原文须精确匹配且只出现一次。
+
 支持旧客户端适配的 CLI 可在专用服务上设置 `VECTORSHOP_MCP_LEGACY=1 vectorshop --mcp`。每次修改后要使用返回的新 ID。省略版本时只能导出最近预览的整图，传 DSL 时还须与预览输入一致。升级后移除该环境变量。
 
 ## 适配 VectorShop 2.4

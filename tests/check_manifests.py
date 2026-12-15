@@ -120,7 +120,9 @@ def main() -> None:
     require("Call `export`" in skill_text, "shared skill omits the export step")
     design_steps = skill_text.partition("## .vsp workflow")[2]
     for call in ("render(designId, revision, patch)", "export(designId, revision, outPath)",
-                 "STALE_REVISION", "PREVIEW_REQUIRED", "tools.render.strict"):
+                 "STALE_REVISION", "PREVIEW_REQUIRED", "tools.render.strict",
+                 "dsl.draw.trace", "dsl.draw.along", "dsl.draw.field", "dsl.illustration",
+                 "render(retry,patch)", "before delivery", "setValues"):
         require(call in design_steps, f"missing design migration guidance: {call}")
     require(
         "skills" not in claude,
