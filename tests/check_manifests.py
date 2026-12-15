@@ -118,11 +118,17 @@ def main() -> None:
     )
     require("Call `render`" in skill_text, "shared skill omits the render step")
     require("Call `export`" in skill_text, "shared skill omits the export step")
+    symbols = skill.parent / "references" / "symbols.md"
+    require("references/symbols.md" in skill_text and symbols.is_file(), "missing symbol workflow")
+    symbol_text = symbols.read_text(encoding="utf-8")
+    for call in ("symbol_emit", "symbol_render", "symbol_get_design", "symbol_export"):
+        require(call in symbol_text, f"missing symbol guidance: {call}")
     design_steps = skill_text.partition("## .vsp workflow")[2]
     for call in ("render(designId, revision, patch)", "export(designId, revision, outPath)",
                  "STALE_REVISION", "PREVIEW_REQUIRED", "tools.render.strict",
                  "dsl.draw.trace", "dsl.draw.along", "dsl.draw.field", "dsl.illustration",
-                 "render(retry,patch)", "before delivery", "setValues", "dsl.rows", "checkText", "root frame", "render(retry,width,height)"):
+                 "render(retry,patch)", "before delivery", "setValues", "dsl.rows", "checkText", "root frame", "render(retry,width,height)",
+                 "quick:true", "scan:true"):
         require(call in design_steps, f"missing design migration guidance: {call}")
     require(
         "skills" not in claude,
