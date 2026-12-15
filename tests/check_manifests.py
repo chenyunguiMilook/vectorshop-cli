@@ -118,6 +118,10 @@ def main() -> None:
     )
     require("Call `render`" in skill_text, "shared skill omits the render step")
     require("Call `export`" in skill_text, "shared skill omits the export step")
+    design_steps = skill_text.partition("## .vsp workflow")[2]
+    for call in ("render(designId, revision, patch)", "export(designId, revision, outPath)",
+                 "STALE_REVISION", "PREVIEW_REQUIRED", "tools.render.strict"):
+        require(call in design_steps, f"missing design migration guidance: {call}")
     require(
         "skills" not in claude,
         "Claude should use its default plugin-root skills/ discovery",

@@ -10,6 +10,12 @@ Let **Claude Code**, **Codex**, or **OpenClaw** do vector design for you — pos
 
 > For people who already have [Claude Code](https://claude.com/claude-code), [Codex](https://developers.openai.com/codex), or [OpenClaw](https://openclaw.ai/) installed and configured. If you don't write code at all, skip this repo entirely and use the AI chat built into [the VectorShop app](https://vectorshop.app/).
 
+## MCP client migration
+
+Keep the latest `designId` and `revision` from each preview. Use `render(designId, revision, patch)` to edit and `export(designId, revision, outPath)` to deliver. If a version is missing or stale, review `render(designId)` first. For obsolete fields in older drafts, consult `tools.render.strict` when available.
+
+CLI builds with legacy client support can run a dedicated process with `VECTORSHOP_MCP_LEGACY=1 vectorshop --mcp`. Use the newly returned ID after every change. Exports without a version require the latest full preview. A raw DSL export must match its inputs. Remove the setting after upgrading the client.
+
 ## VectorShop 2.4 compatibility
 
 Update to plugin 1.7.0 / CLI 0.7.0 to read and render version 7 `.vsp` documents
@@ -44,7 +50,7 @@ Run these two commands inside Claude Code:
 
 Start a new session afterwards. The first run downloads a signed, notarized binary (~72 MB) to `~/.vectorshop/current` — a one-time wait of a few seconds. After that, say "make me a poster" and the agent goes straight to the MCP tools: write DSL, **look at the inline render**, iterate, and only write files when you're happy. **No permission prompts anywhere in the design loop.**
 
-> How the no-prompt part works: the plugin ships a `PreToolUse` hook that auto-approves its own design and `symbol_*` tools. It widens no other permission and never edits your `settings.json`; uninstalling the plugin removes it. Rendering keeps each design in memory under a `designId`, so later rounds send a small patch instead of the whole DSL. `export` writes `.vsp` and PNG; `symbol_export` writes `.vsm` and transparent PNGs, with optional SVG. Both refuse to overwrite an existing target by default.
+> How the no-prompt part works: the plugin ships a `PreToolUse` hook that auto-approves its own design and `symbol_*` tools. It widens no other permission and never edits your `settings.json`; uninstalling the plugin removes it. Rendering keeps each design in memory under a `designId` and `revision`, so later rounds send a small patch instead of the whole DSL. `export` writes `.vsp` and PNG; `symbol_export` writes `.vsm` and transparent PNGs, with optional SVG. Both refuse to overwrite an existing target by default.
 
 - **Upgrade**: `/plugin update vectorshop-design@vectorshop-cli` (or turn on auto-update for this marketplace under `/plugin` → Marketplaces). The binary aligns itself on your next session.
 - **Uninstall**: `/plugin uninstall vectorshop-design@vectorshop-cli`, then optionally `rm -rf ~/.vectorshop` and remove the `/usr/local/bin/vectorshop` symlink if you ever created one.
