@@ -26,10 +26,10 @@ If the connected server lacks `symbol_*`, explain that its CLI binary needs the 
 
 1. Preserve the brief, language, size, exact copy and assets. To edit an existing design, inspect `get_design` and patch only the requested fields. For new work call `emit` with the brief and category. If unsure, use `category:"auto"` when available or `list_categories`.
 2. Create original work unless the user chooses a template. If asked, show templates with `compare:true` where supported. Check locale, size and capacity before `render(template,locale,data)`. Never invent copy, prices or QR destinations.
-3. Make the idea visible. Find a gesture, shared edge or countershape specific to this subject. Let it shape the silhouette and where the eye lands next. Build a clear hierarchy with scale and quiet space. Use one telling detail up close. If the direction is clear, draw once. If torn and supported, compare only the big shapes on sibling layers with `render(dsl,sketches:["A","B"])` and refine the chosen designId.
-4. Call `render` with component DSL as a JSON string in `dsl`, no wrapper. Pass real assets via `assets`. Use strict validation when available and keep it on. Read the actual PNG at a glance, then check every word, crop, contrast, joins and intended overlaps. Fix visible defects and all red lines.
-5. Keep the latest `designId` and `revision` together. For every adjustment use `render(designId, revision, patch)`, e.g. `patch:[{"op":"set","id":"title","props":{"fontSize":72}}]`. Avoid resending the document. Check the receipt and image. Use a fresh design for a redesign. Review the full board without focus or proof before delivery.
-6. Call `export` with `export(designId, revision, outPath)` using an absolute .vsp path. Recheck after asset or revision changes. Never drop a revision on retry. Use `replace:true` only with express overwrite approval. Deliver PNG and .vsp, attaching files where supported or giving absolute paths.
+3. Translate the brief into one visible action. Imagine two different silhouettes, choose the one that reads without explanation. Reserve the clearest space for what happens between subjects. In a visual pun keep a distinctive feature of each. For data, show the requested comparison directly and keep texture off marks and labels. Make detail reward a second look. When unsure compare rough shapes with `render(dsl,sketches:["A","B"])` if supported.
+4. Call `render` with component DSL as a JSON string in `dsl`, no wrapper. Pass assets via `assets`. Keep strict validation on. Inspect the PNG small first. Can you read the intended action as well as the subject? Remove competing cues and accidental meanings. At full size check copy, contrast, crop and joins. Fix defects and red lines.
+5. Keep the latest `designId` and `revision` together. Use `render(designId, revision, patch)`. For script tweaks send only a unique fragment, e.g. `{"op":"set","id":"ink","props":{"js":[["n:80","n:32"]]}}` if supported. For text use e.g. `{"op":"set","id":"title","props":{"fontSize":72}}`. Check the receipt and image. Review the full design without focus or proof before delivery.
+6. Call `export` with `export(designId, revision, outPath)` using an absolute .vsp path. Recheck after asset or revision changes. Never drop a revision on retry. Use `replace:true` only with express overwrite approval. Verify final PNG dimensions and background, including any auto-crop. Deliver PNG and .vsp as attachments or absolute paths.
 
 ### On demand
 
@@ -42,7 +42,7 @@ Use only options the server advertises. Look up a single topic via `get_skill`, 
 
 ### Recovering older .vsp workflows
 
-- If a failed first render offers `retry`, use `render(retry,patch)` with that token to correct the draft. Only a successful preview gives a designId. If supported, edit unique script fragments with `set` and `props:{"js":[["n:80","n:32"]]}`.
+- If a failed first render offers `retry`, use `render(retry,patch)` with that token to correct the draft. Only a successful preview gives a designId.
 - For `REVISION_REQUIRED` or `STALE_REVISION`, inspect `render(designId)` before deciding whether to reapply the edit. For `PREVIEW_REQUIRED`, render and review the full design first. Never export an unreviewed DSL or bypass a failed check.
 - If a verified older draft contains obsolete fields, consult `get_skill(name:"tools.render.strict")` where available. Preview the original with `render(dsl,strict:false)` only for that migration. Fix obsolete fields or preserve their original values, then review `render(designId,revision,strict:true)`. Use its latest ID and revision for export.
 
