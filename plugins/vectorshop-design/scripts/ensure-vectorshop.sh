@@ -88,7 +88,7 @@ up_to_date() {
 }
 
 # v0.2 / install.sh 装的既有二进制没有 VERSION 文件:裸二进制 sha 与 manifest 匹配则
-# 原地认领(补写 VERSION),免重下 34MB。认领也算「安装事件」→ 迁移步无条件走 CLI 确认。
+# 原地认领(补写 VERSION),免重复下载。认领也算「安装事件」→ 迁移步无条件走 CLI 确认。
 try_adopt_existing() {
   [[ -x "$BIN" && ! -f "$VERSION_FILE" && -n "$PIN_BIN_SHA" ]] || return 1
   local actual; actual="$(shasum -a 256 "$BIN" | awk '{print $1}')"
@@ -123,7 +123,7 @@ install_pinned() {
   local tarball="vectorshop-cli-macos-${ARCH}.tar.gz"
   TMP="$(mktemp -d)"
   touch "$LOCK_DIR"   # 刷新锁 mtime:合法长下载(烂网>10min)不被等待者当陈死锁抢走
-  log "下载 vectorshop v$VSMANIFEST_VERSION(约 34MB): $base_url/$tarball"
+  log "下载 vectorshop v$VSMANIFEST_VERSION: $base_url/$tarball"
   curl -fsSL "$base_url/$tarball" -o "$TMP/$tarball" || die "下载失败: $base_url/$tarball"
   curl -fsSL "$base_url/$tarball.sha256" -o "$TMP/$tarball.sha256" || die "下载校验文件失败: $base_url/$tarball.sha256"
   ( cd "$TMP" && shasum -a 256 -c "$tarball.sha256" >/dev/null 2>&1 ) \

@@ -8,7 +8,7 @@
     {
       "name": "vectorshop-design",
       "source": "./plugins/vectorshop-design",
-      "description": "VectorShop AI 设计工具:说「做一张海报」即可零弹窗出图(MCP 内联渲染)"
+      "description": "用对话做设计，免费导出可编辑的 .vsp 和最高 3× 的高清 PNG"
     }
   ]
 }
