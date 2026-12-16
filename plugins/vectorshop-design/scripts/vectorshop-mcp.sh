@@ -2,7 +2,7 @@
 # vectorshop plugin 的 MCP command(stdio server 入口)。
 # 约定:exec 前 stdout 零输出——stdout 是 MCP 协议通道;一切诊断走 stderr。
 # 就绪判定刻意只看「二进制可执行」:版本对齐默认归 SessionStart hook 管(升级会话
-# 先跑旧二进制、下一会话生效),避免把 30s MCP_TIMEOUT 窗口押在 34MB 下载上(设计
+# 先跑旧二进制、下一会话生效),避免把 30s MCP_TIMEOUT 窗口押在 首次下载上(设计
 # §②)。Codex/OpenClaw 没有 Claude SessionStart 预热,version_aligned() 分支替它们
 # 在后台补这一课,同样不阻塞本次握手。
 set -euo pipefail
@@ -37,7 +37,7 @@ done
 if [[ ! -x "$BIN" ]]; then
   # 兜底/正路:Claude 侧有 SessionStart hook 预热,这里是 hook 没跑完/失败/被 kill 的
   # 兜底;Codex/OpenClaw 没有 Claude hook,这就是首跑正路——宿主清单里的 300s
-  # 连接窗口覆盖 34MB 同步下载。ensure 内部有锁,与 hook 并发安全。
+  # 连接窗口覆盖 同步下载。ensure 内部有锁,与 hook 并发安全。
   "$SCRIPT_DIR/ensure-vectorshop.sh" || {
     printf 'vectorshop: 二进制安装失败(多为网络问题)。请检查网络后重开会话,或在 /mcp 面板对 vectorshop 执行 retry。\n' >&2
     exit 1

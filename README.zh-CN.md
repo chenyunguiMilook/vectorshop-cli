@@ -8,8 +8,9 @@
 
 ### 获取 VectorShop
 
-**[vectorshop.app](https://vectorshop.app/)** —— `.vsp` 文件用它打开的 macOS app。本 CLI 免费，
-出成品 1x PNG 和可编辑的 `.vsp` 源文件；把设计接手过来手工精修、导出 2x/3x 高清，在 app 里做。
+**高清 PNG 和可编辑源文件都免费。** 从插件 1.8.0（CLI 0.8.0）起，插件可免费导出 1×、2×、3× PNG。随附的 `.vsp` 可在 [VectorShop](https://vectorshop.app/) 直接编辑，无需 Pro。默认按 1× 导出，高清图用 `scale:2` 或 `scale:3`。
+
+更新插件后新开会话。如果仍在使用旧版 CLI，等下载完成后再重开一次。新规则适用于新导出的文件，旧文件不会自动解锁。所用 AI 服务的费用和 App 内置 AI 的订阅规则不变。
 
 > 面向已安装并配置好 [Claude Code](https://claude.com/claude-code)、
 > [Codex](https://developers.openai.com/codex) 或 [OpenClaw](https://openclaw.ai/) 的用户。纯非技术用户不必看这个仓库，
@@ -40,7 +41,7 @@
 
 ## 适配 VectorShop 2.4
 
-升级到插件 1.7.0 / CLI 0.7.0，即可读取和渲染新版 `.vsp`（格式版本 7），支持多样式文本、
+从插件 1.7.0 / CLI 0.7.0 起，可读取和渲染 `.vsp`（格式版本 7），支持多样式文本、
 菱形渐变和可编辑的 Apple Pencil 画笔笔划。
 
 ## 原生图标 / Native icons (.vsm)
@@ -51,7 +52,7 @@ Symbol Editor 继续编辑的 .vsm 和透明 PNG；可按需导出普通 SVG 或
 同一份 Skill 会把图标与海报设计路由到各自工具。
 
 更新插件后重开会话，即可获取对应二进制。交付的图标可在 VectorShop Mac 2.3 及以上版本
-打开。现有 .vsp 设计和商业规则保持；.vsm 编辑无需 App Pro。
+打开。编辑 .vsm 文件免费。
 
 新目录包包含 `vectorshop-symbol`；独立安装器在该文件存在时一并创建 PATH 软链，
 仍兼容只有主二进制的旧目录包。
@@ -68,7 +69,7 @@ Symbol Editor 继续编辑的 .vsm 和透明 PNG；可按需导出普通 SVG 或
 （或在终端非交互执行：
 `claude plugin marketplace add chenyunguiMilook/vectorshop-cli && claude plugin install vectorshop-design@vectorshop-cli`）
 
-装完重开会话：首次会自动下载签名公证的二进制（约 72 MB）到 `~/.vectorshop/current`
+装完重开会话：首次会自动下载签名公证的二进制（约 78 MB）到 `~/.vectorshop/current`
 （首跑多等十几秒，仅此一次）。之后说一句「帮我做一张海报」即可——Claude 直接调
 MCP 工具写 DSL、**当场看内联渲染图**迭代，满意才落盘交付，设计全程**零权限弹窗**。
 
@@ -91,7 +92,7 @@ codex plugin marketplace add chenyunguiMilook/vectorshop-cli
 codex plugin add vectorshop-design@vectorshop-cli
 ```
 
-首跑同样自动下载约 72 MB 到 `~/.vectorshop/current`，设计流程完全一致。Codex 默认就对
+首跑同样自动下载约 78 MB 到 `~/.vectorshop/current`，设计流程完全一致。Codex 默认就对
 MCP 工具调用免审批，所以这一侧**一个 hook 都不带**——没有要你审阅的东西，也没有弹窗。
 
 - **升级**：`codex plugin marketplace upgrade vectorshop-cli`。如果之后 `codex plugin list`
@@ -124,7 +125,7 @@ VectorShop 会作为 OpenClaw 兼容 Plugin Bundle 安装，同时提供 stdio M
 > 同一份二进制，不必二选一。（这与下面「脚本 vs plugin」那个真正二选一的选择是两回事。）
 >
 > 共用带来一个值得知道的后果：卸载时执行 `rm -rf ~/.vectorshop` 会把**三边共用**的二进制
-> 一起删掉。仍保留的任一插件下次运行时会自己重新下载（约 72 MB）。
+> 一起删掉。仍保留的任一插件下次运行时会自己重新下载（约 78 MB）。
 
 ## 安装方式四：一行脚本（备选，仅支持 Claude Code）
 
